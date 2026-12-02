@@ -1,0 +1,162 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+const int MAX_MHS = 10;
+const int MAX_PERTEMUAN = 8;
+
+int hitungHadir(int data[][MAX_PERTEMUAN], int mahasiswa, int jumlahPertemuan)
+{
+    int hadir = 0;
+    for (int j = 0; j < jumlahPertemuan; j++)
+        hadir += data[mahasiswa][j];
+    return hadir;
+}
+
+double hitungPersentase(int jumlahHadir, int jumlahPertemuan)
+{
+    return ((double)jumlahHadir / jumlahPertemuan) * 100;
+}
+
+string statusKehadiran(double persentase)
+{
+    if (persentase >= 75)
+        return "Memenuhi";
+    return "Tidak Memenuhi";
+}
+
+void inputKehadiran(string nama[], int hadir[][MAX_PERTEMUAN], int jmlMhs, int jmlPertemuan)
+{
+    for (int i = 0; i < jmlMhs; i++)
+    {
+        cin.ignore(1000, '\n');
+        cout << "\nNama mahasiswa ke-" << i + 1 << " : ";
+        getline(cin, nama[i]);
+        for (int j = 0; j < jmlPertemuan; j++)
+        {
+            do
+            {
+                cout << "Kehadiran " << nama[i] << " pertemuan " << j + 1
+                     << " (1=hadir, 0=tidak hadir) : ";
+                cin >> hadir[i][j];
+                if (hadir[i][j] != 0 && hadir[i][j] != 1)
+                    cout << "Input tidak valid! Hanya boleh 0 atau 1.\n";
+            } while (hadir[i][j] != 0 && hadir[i][j] != 1);
+        }
+    }
+}
+
+void tampilData(string nama[], int hadir[][MAX_PERTEMUAN], int jmlMhs, int jmlPertemuan)
+{
+    cout << "\n" << string(70, '=') << endl;
+    cout << left << setw(5) << "No" << setw(15) << "Nama" << setw(8) << "Hadir"
+         << setw(12) << "Pertemuan" << setw(13) << "Persentase" << "Status" << endl;
+    cout << string(70, '=') << endl;
+    for (int i = 0; i < jmlMhs; i++)
+    {
+        int h = hitungHadir(hadir, i, jmlPertemuan);
+        double p = hitungPersentase(h, jmlPertemuan);
+        cout << left << setw(5) << i + 1 << setw(15) << nama[i] << setw(8) << h
+             << setw(12) << jmlPertemuan << fixed << setprecision(2) << setw(7) << p
+             << setw(6) << "%" << statusKehadiran(p) << endl;
+    }
+    cout << string(70, '=') << endl;
+}
+
+void tampilRekapPertemuan(int hadir[][MAX_PERTEMUAN], int jmlMhs, int jmlPertemuan)
+{
+    cout << "\n" << string(32, '=') << endl;
+    cout << "        REKAP PER PERTEMUAN\n";
+    cout << string(32, '=') << endl;
+    for (int j = 0; j < jmlPertemuan; j++)
+    {
+        int total = 0;
+        for (int i = 0; i < jmlMhs; i++)
+            total += hadir[i][j];
+        cout << "Pertemuan " << j + 1 << " : " << total << " mahasiswa\n";
+    }
+    cout << string(32, '=') << endl;
+}
+
+void tampilTidakMemenuhi(string nama[], int hadir[][MAX_PERTEMUAN], int jmlMhs, int jmlPertemuan)
+{
+    cout << "\n=== MAHASISWA TIDAK MEMENUHI KEHADIRAN (< 75%) ===\n";
+    bool ada = false;
+    for (int i = 0; i < jmlMhs; i++)
+    {
+        double p = hitungPersentase(hitungHadir(hadir, i, jmlPertemuan), jmlPertemuan);
+        if (p < 75)
+        {
+            cout << "- " << left << setw(15) << nama[i] << fixed << setprecision(2)
+                 << p << "%\n";
+            ada = true;
+        }
+    }
+    if (!ada)
+        cout << "Semua mahasiswa memenuhi kehadiran.\n";
+}
+
+int main()
+{
+    string nama[MAX_MHS];
+    int hadir[MAX_MHS][MAX_PERTEMUAN] = {0};
+    int jmlMhs = 0, jmlPertemuan = 0;
+    bool sudahInput = false;
+    int pilihan;
+
+    do
+    {
+        cout << "\n==============================\n";
+        cout << "        MENU KEHADIRAN\n";
+        cout << "==============================\n";
+        cout << "1. Input Data Kehadiran\n";
+        cout << "2. Tampilkan Data Mahasiswa\n";
+        cout << "3. Tampilkan Rekap Pertemuan\n";
+        cout << "4. Tampilkan Mahasiswa Tidak Memenuhi\n";
+        cout << "5. Keluar\n";
+        cout << "==============================\n";
+        cout << "Pilihan : ";
+        cin >> pilihan;
+
+        if (pilihan >= 2 && pilihan <= 4 && !sudahInput)
+        {
+            cout << "Data belum diinput! Pilih menu 1 terlebih dahulu.\n";
+            continue;
+        }
+
+        switch (pilihan)
+        {
+        case 1:
+            do
+            {
+                cout << "Jumlah mahasiswa (maks " << MAX_MHS << ") : ";
+                cin >> jmlMhs;
+            } while (jmlMhs < 1 || jmlMhs > MAX_MHS);
+            do
+            {
+                cout << "Jumlah pertemuan (maks " << MAX_PERTEMUAN << ") : ";
+                cin >> jmlPertemuan;
+            } while (jmlPertemuan < 1 || jmlPertemuan > MAX_PERTEMUAN);
+            inputKehadiran(nama, hadir, jmlMhs, jmlPertemuan);
+            sudahInput = true;
+            break;
+        case 2:
+            tampilData(nama, hadir, jmlMhs, jmlPertemuan);
+            break;
+        case 3:
+            tampilRekapPertemuan(hadir, jmlMhs, jmlPertemuan);
+            break;
+        case 4:
+            tampilTidakMemenuhi(nama, hadir, jmlMhs, jmlPertemuan);
+            break;
+        case 5:
+            cout << "Terima kasih, program selesai.\n";
+            break;
+        default:
+            cout << "Pilihan tidak valid!\n";
+        }
+    } while (pilihan != 5);
+
+    return 0;
+}
