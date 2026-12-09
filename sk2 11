@@ -1,0 +1,111 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main()
+{
+    string kalimat;
+    int pilihan;
+
+    cout << "Masukkan kalimat : ";
+    getline(cin, kalimat);
+
+    do
+    {
+        cout << endl;
+        cout << "=================================" << endl;
+        cout << "      MENU PENGOLAHAN STRING     " << endl;
+        cout << "=================================" << endl;
+        cout << "1. Hitung Jumlah Karakter" << endl;
+        cout << "2. Ambil Sebagian Teks" << endl;
+        cout << "3. Cari Kata" << endl;
+        cout << "4. Ganti Kata" << endl;
+        cout << "5. Tambahkan Teks" << endl;
+        cout << "6. Keluar" << endl;
+        cout << "=================================" << endl;
+        cout << "Pilihan : ";
+        cin >> pilihan;
+        cin.ignore();
+
+        switch (pilihan)
+        {
+        case 1:
+            cout << "Jumlah karakter : " << kalimat.length() << endl;
+            break;
+
+        case 2:
+        {
+            int posAwal, jumlah;
+            cout << "Posisi awal     : ";
+            cin >> posAwal;
+            cout << "Jumlah karakter : ";
+            cin >> jumlah;
+            cin.ignore();
+
+            if (posAwal < 0 || posAwal >= (int)kalimat.length() || jumlah < 0)
+                cout << "Posisi atau jumlah karakter tidak valid." << endl;
+            else
+                cout << "Hasil           : " << kalimat.substr(posAwal, jumlah) << endl;
+            break;
+        }
+
+        case 3:
+        {
+            string kata;
+            cout << "Kata yang dicari : ";
+            getline(cin, kata);
+
+            if (kalimat.find(kata) != string::npos)
+                cout << "Hasil            : Kata ditemukan" << endl;
+            else
+                cout << "Hasil            : Kata tidak ditemukan" << endl;
+            break;
+        }
+
+        case 4:
+        {
+            string kataLama, kataBaru;
+            cout << "Kata lama : ";
+            getline(cin, kataLama);
+            cout << "Kata baru : ";
+            getline(cin, kataBaru);
+
+            size_t pos = kalimat.find(kataLama);
+            if (pos != string::npos)
+            {
+                kalimat.replace(pos, kataLama.length(), kataBaru);
+                cout << "Hasil     : " << kalimat << endl;
+            }
+            else
+            {
+                cout << "Kata tidak ditemukan" << endl;
+            }
+            break;
+        }
+
+        case 5:
+        {
+            string tambahan;
+            cout << "Teks tambahan : ";
+            getline(cin, tambahan);
+            kalimat.append(" ");
+            kalimat += tambahan;
+            cout << "Hasil         : " << kalimat << endl;
+            break;
+        }
+
+        case 6:
+            cout << "Program selesai. Terima kasih." << endl;
+            break;
+
+        default:
+            cout << "Pilihan tidak valid!" << endl;
+        }
+
+        if (pilihan >= 1 && pilihan <= 5)
+            cout << "[Kalimat saat ini : " << kalimat << "]" << endl;
+
+    } while (pilihan != 6);
+
+    return 0;
+}
