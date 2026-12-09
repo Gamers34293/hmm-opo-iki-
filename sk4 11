@@ -1,0 +1,86 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int hitungKarakter(string nama)
+{
+    return nama.length();
+}
+
+bool cariKata(string nama, string kata)
+{
+    return nama.find(kata) != string::npos;
+}
+
+string ambil3Karakter(string nama)
+{
+    return nama.substr(0, 3);
+}
+
+int main()
+{
+    string nama[10];
+    int jumlah;
+
+    do
+    {
+        cout << "Jumlah mahasiswa (maks 10) : ";
+        cin >> jumlah;
+        if (jumlah < 1 || jumlah > 10)
+            cout << "Jumlah harus antara 1 sampai 10!" << endl;
+    } while (jumlah < 1 || jumlah > 10);
+    cin.ignore();
+
+    cout << endl;
+
+    for (int i = 0; i < jumlah; i++)
+    {
+        cout << "Nama ke-" << i + 1 << " : ";
+        getline(cin, nama[i]);
+    }
+
+    cout << endl;
+    cout << "==================================================" << endl;
+    cout << "                  DATA MAHASISWA                  " << endl;
+    cout << "==================================================" << endl;
+    cout << "No\tNama\t\tKarakter\t3 Karakter Awal" << endl;
+    cout << "--------------------------------------------------" << endl;
+
+    for (int i = 0; i < jumlah; i++)
+    {
+        cout << i + 1 << "\t" << nama[i] << "\t"
+             << hitungKarakter(nama[i]) << "\t\t"
+             << ambil3Karakter(nama[i]) << endl;
+    }
+    cout << "==================================================" << endl;
+
+    string kataCari;
+    cout << endl;
+    cout << "Masukkan kata yang dicari : ";
+    getline(cin, kataCari);
+
+    int ditemukan = 0;
+
+    cout << endl;
+    cout << "===================================" << endl;
+    cout << "          HASIL PENCARIAN          " << endl;
+    cout << "===================================" << endl;
+
+    for (int i = 0; i < jumlah; i++)
+    {
+        if (cariKata(nama[i], kataCari))
+        {
+            cout << nama[i] << endl;
+            ditemukan++;
+        }
+    }
+
+    if (ditemukan == 0)
+        cout << "Tidak ada nama yang mengandung kata tersebut." << endl;
+
+    cout << endl;
+    cout << "Jumlah ditemukan : " << ditemukan << endl;
+    cout << "===================================" << endl;
+
+    return 0;
+}
